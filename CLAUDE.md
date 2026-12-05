@@ -127,3 +127,15 @@ Tutto da Desktop Commander sul PC di Mirco, con Python. Il connettore GitHub non
 - Si ferma se la repo ha modifiche non committate (foto_sito fa `git add -A`): committarle o usare `--forza`. Se la foto manca non pubblica nulla e lo dice. Opzioni: `--no-foto`, `--no-push`, `--no-api` (watcher Chrome).
 - La foto va online subito: guardarla DOPO su `assets/images/prodotti/<id>.webp` o sul sito e rifarla con `foto_sito.py --repo . --ids <id> --extra "..."` se non va. Dare a Mirco solo l'URL online della categoria e del prodotto.
 - Copia del template: l'originale e' `Desktop\gemini_auto\core\prodotto.py`; se si corregge uno, allineare l'altro.
+
+
+## Nuovo articolo blog al volo (05/12/2026, valido per ogni clone del template)
+`python automation/nuovo_articolo.py --titolo "..." --categoria <nome> --corpo file.md --immagine <file.webp> [--alt "..."] [--excerpt "..."] [--slug ...] [--seo-title "..."] [--seo-desc "..."] [--data AAAA-MM-GG] [--lang en] [--ref ...] [--forza] [--prova] [--pubblica]`
+- Dalla radice della repo. Crea `_posts/AAAA-MM-GG-slug.md` (o `<lingua>/_posts/`) con front matter completo: layout, titolo, data, permalink `/blog/<categoria>/<slug>/` (stessa logica di `permalink_articoli.py`), ref, excerpt, categoria, `header.teaser` + `teaser_alt`, seo_title, seo_description.
+- Il testo NON lo scrive lo script: lo passi tu in un file `.md` senza front matter (`--corpo`) o con `--testo`. Dati verificati, niente inventato.
+- Immagine: deve gia' esistere in `assets/images/blog/` o `assets/images/posts/` (mai inventata). Cercarla prima con `python automation/nuovo_articolo.py --immagini <parola>`: elenca i file che contengono la parola con la dimensione in KB. Se il nome non esiste, lo script propone i piu' simili.
+- Categoria: deve gia' esistere in `_data/categorie.json` (`_data/i18n/<lang>/categorie.json` per le altre lingue); se non esiste si ferma e mostra l'elenco (categorie nuove si creano da admin o a mano nel json).
+- `--prova` stampa senza scrivere nulla (usarlo sempre prima per controllare front matter e permalink). `--pubblica` dopo la creazione lancia da solo `automation/sviluppa.py` (permalink_articoli --apply, hash lingue, controlli, git add -A, commit e push): un solo comando per creare e pubblicare un articolo.
+- Piu' articoli insieme: `--lista file.json`, un elenco di oggetti con le stesse chiavi (titolo, slug, categoria, corpo o testo, immagine, alt, excerpt, seo_title, seo_desc, data, lang, ref): una sola generazione, poi `--pubblica` fa un solo commit.
+- Data futura: Jekyll non pubblica l'articolo finche' non arriva quella data (lo script avvisa, `sviluppa.py` lo segnala).
+- Copia del template: l'originale e' qui in `automation/nuovo_articolo.py`; se si corregge uno, allineare l'altro nel sito clonato (o viceversa).
