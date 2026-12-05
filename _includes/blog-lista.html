@@ -33,7 +33,7 @@
     <div class="blog-img">{% if post.header.teaser %}<img src="{{ post.header.teaser | relative_url }}" alt="" loading="lazy">{% endif %}</div>
     <div class="blog-body">
       {%- if post.categories.size > 0 %}
-      <div class="blog-cats">{% for cat in post.categories limit:2 %}<a href="{{ '/categories/#' | prepend: site.baseurl }}{{ cat | slugify }}" class="blog-cat">{{ cat }}</a>{% endfor %}</div>
+      <div class="blog-cats">{% for cat in post.categories limit:2 %}{% assign ncat = posts_l | where_exp: "p", "p.categories contains cat" | size %}<a href="{{ '/categories/#' | prepend: site.baseurl }}{{ cat | slugify }}" class="blog-cat">{{ cat }} ({{ ncat }})</a>{% endfor %}</div>
       {%- endif %}
       <a href="{{ post.url | relative_url }}" class="blog-title">{{ post.title }}</a>
       <div class="blog-excerpt">{{ post.excerpt | strip_html | truncate: 160 }}</div>
