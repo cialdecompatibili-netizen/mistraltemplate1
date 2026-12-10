@@ -139,3 +139,5 @@ Tutto da Desktop Commander sul PC di Mirco, con Python. Il connettore GitHub non
 - Piu' articoli insieme: `--lista file.json`, un elenco di oggetti con le stesse chiavi (titolo, slug, categoria, corpo o testo, immagine, alt, excerpt, seo_title, seo_desc, data, lang, ref): una sola generazione, poi `--pubblica` fa un solo commit.
 - Data futura: Jekyll non pubblica l'articolo finche' non arriva quella data (lo script avvisa, `sviluppa.py` lo segnala).
 - Copia del template: l'originale e' qui in `automation/nuovo_articolo.py`; se si corregge uno, allineare l'altro nel sito clonato (o viceversa).
+
+**ENCICLOPEDIA: se serve, leggi `docs/ENCICLOPEDIA.md` (modello pronto nella repo `crypto`; elenchi a pillole come il blog).**
